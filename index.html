@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UR Free Online Tool</title>
+<meta name="description" content="Free browser-based image and PDF tools.">
+<style>
+:root{--blue:#245eea;--ink:#13213b;--muted:#64748b;--line:#e5eaf2;--bg:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line)}.nav{max-width:1120px;margin:auto;padding:17px 22px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:21px;font-weight:850}.brand b{color:var(--blue)}.nav span{font-size:12px;color:var(--muted)}
+main{max-width:1120px;margin:auto;padding:38px 22px 70px}.hero{text-align:center;padding:28px 10px 34px}.pill{display:inline-block;background:#eaf0ff;color:#2454cf;border-radius:30px;padding:8px 13px;font-size:11px;font-weight:800;letter-spacing:.5px}h1{font-size:clamp(32px,5vw,50px);letter-spacing:-1.8px;margin:17px 0 10px}.hero p{color:var(--muted);font-size:16px;line-height:1.6;max-width:680px;margin:auto}
+h2{font-size:22px;margin:15px 0 17px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:16px}.card,.workspace{background:white;border:1px solid var(--line);border-radius:16px;padding:21px;box-shadow:0 6px 22px #17255408}.ico{height:45px;width:45px;border-radius:13px;background:#edf2ff;display:grid;place-items:center;font-size:23px}.card h3{font-size:17px;margin:14px 0 7px}.card p{font-size:13px;color:var(--muted);line-height:1.5;min-height:40px;margin:0 0 11px}.status{font-size:10px;font-weight:800;color:#13734b;background:#e9f8f0;border-radius:20px;padding:5px 8px}.status.beta{color:#8a5b0b;background:#fff4d9}
+button,.filebtn{border:0;background:var(--blue);color:white;border-radius:10px;padding:11px 15px;font-weight:750;font-size:13px;cursor:pointer;margin-top:13px}button:disabled{opacity:.55;cursor:wait}.secondary{background:#edf2ff;color:#2454cf}.workspace{margin-top:25px}.workspace h2{margin:0 0 7px}.workspace p{color:var(--muted);font-size:14px;line-height:1.55}.drop{border:2px dashed #c8d3e4;border-radius:13px;background:#fafcff;text-align:center;padding:23px;margin:16px 0}.drop input{display:block;margin:13px auto 0;max-width:100%}.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.actions button{margin-top:0}#status{font-size:13px;line-height:1.55;color:#334155;white-space:pre-wrap;margin-top:13px}.note{margin-top:22px;border:1px solid #f3dda4;background:#fff9e9;color:#785816;padding:13px 15px;border-radius:12px;font-size:12px;line-height:1.6}footer{text-align:center;padding:24px;background:white;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+@media(max-width:600px){main{padding:24px 15px 55px}.nav span{display:none}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand">UR <b>Free Online Tool</b></div><span>Free tools • Files stay in your browser where supported</span></div></header>
+<main>
+<section class="hero"><div class="pill">SIMPLE • USEFUL • ONLINE</div><h1>Your files, <span style="color:#245eea">made easier.</span></h1><p>Compress images, create PDFs, combine documents and try more useful file tools — right from your browser.</p></section>
+<h2>Choose a tool</h2>
+<section class="grid">
+<div class="card"><div class="ico">✂️</div><h3>Image Background Remover</h3><p>Remove an image background and download a transparent PNG.</p><span class="status beta">BROWSER AI • LARGE FIRST DOWNLOAD</span><br><button onclick="openTool('bg')">Open tool</button></div>
+<div class="card"><div class="ico">📄</div><h3>Word to PDF</h3><p>Open a DOCX document and print or save it as a PDF.</p><span class="status">WORKING • BASIC LAYOUT</span><br><button onclick="openTool('wordpdf')">Open tool</button></div>
+<div class="card"><div class="ico">📝</div><h3>PDF to Word</h3><p>Extract PDF text into an editable DOCX document.</p><span class="status beta">TEXT-FOCUSED CONVERSION</span><br><button onclick="openTool('pdfword')">Open tool</button></div>
+<div class="card"><div class="ico">🖼️</div><h3>Image Compressor</h3><p>Reduce JPG, PNG or WebP image size.</p><span class="status">WORKING</span><br><button onclick="openTool('compress')">Open tool</button></div>
+<div class="card"><div class="ico">📷</div><h3>JPG to PDF</h3><p>Put one or more images into a PDF file.</p><span class="status">WORKING</span><br><button onclick="openTool('jpgpdf')">Open tool</button></div>
+<div class="card"><div class="ico">📚</div><h3>Merge PDF</h3><p>Combine multiple PDF files into one PDF.</p><span class="status">WORKING</span><br><button onclick="openTool('merge')">Open tool</button></div>
+</section>
+<section class="workspace" id="workspace" hidden>
+<h2 id="toolTitle">Tool</h2><p id="toolDesc"></p>
+<div class="drop"><b id="dropLabel">Select your file</b><input id="files" type="file"></div>
+<div id="extra"></div>
+<div class="actions"><button id="run" onclick="runTool()">Start</button><button class="secondary" onclick="closeTool()">Close tool</button></div>
+<div id="status" aria-live="polite"></div>
+</section>
+<div class="note"><b>Privacy & image note:</b> Files are processed in your browser. Background removal downloads its AI model from a third-party CDN on first use (around 40 MB). Very large photos are automatically reduced to a maximum 2048-pixel edge to reduce memory errors; the downloaded PNG uses that processed size. A stable internet connection is required for the first AI download.</div>
+</main>
+<footer>© <span id="year"></span> UR Free Online Tool</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+<script>
+let current='';const ws=document.getElementById('workspace'),fi=document.getElementById('files'),st=document.getElementById('status'),extra=document.getElementById('extra');
+document.getElementById('year').textContent=new Date().getFullYear();
+const cfg={
+ bg:['Image Background Remover','Choose a photo. Large photos are automatically resized for safer processing. The first AI download may take time.','image/*',false,'Remove background'],
+ wordpdf:['Word to PDF','Choose a .docx file. We will convert its text and basic formatting to a printable page. Use your browser print dialog and choose “Save as PDF”.','application/vnd.openxmlformats-officedocument.wordprocessingml.document',false,'Prepare PDF'],
+ pdfword:['PDF to Word','Choose a text-based PDF. We will extract its text and create an editable .docx. Complex layouts, tables and scanned pages may not convert correctly.','application/pdf',false,'Convert to Word'],
+ compress:['Image Compressor','Choose an image. The compressed result downloads as JPG.','image/*',false,'Compress image'],
+ jpgpdf:['JPG to PDF','Choose one or more JPG or PNG images to place into a PDF.','image/*',true,'Create PDF'],
+ merge:['Merge PDF','Choose two or more PDF files to combine.','application/pdf',true,'Merge PDFs']
+};
+function openTool(k){current=k;const c=cfg[k];ws.hidden=false;document.getElementById('toolTitle').textContent=c[0];document.getElementById('toolDesc').textContent=c[1];document.getElementById('dropLabel').textContent=c[0];fi.accept=c[2];fi.multiple=c[3];fi.value='';st.textContent='';extra.innerHTML='';document.getElementById('run').textContent=c[4];ws.scrollIntoView({behavior:'smooth'});}
+function closeTool(){ws.hidden=true;fi.value='';st.textContent='';}
+function download(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);}
+async function runTool(){const files=[...fi.files];if(!files.length){st.textContent='Please select a file first.';return;}const b=document.getElementById('run');b.disabled=true;st.textContent='Processing… please wait.';
+try{
+if(current==='compress'){const f=files[0],u=URL.createObjectURL(f),im=new Image();await new Promise((r,j)=>{im.onload=r;im.onerror=j;im.src=u});const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);URL.revokeObjectURL(u);const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.75));if(!blob)throw Error('Could not compress this image.');download(blob,'compressed-image.jpg');st.textContent=`Done. Original ${(f.size/1024).toFixed(1)} KB; result ${(blob.size/1024).toFixed(1)} KB.`;}
+if(current==='jpgpdf'){const {jsPDF}=window.jspdf,pdf=new jsPDF();for(let i=0;i<files.length;i++){const data=await new Promise((r,j)=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=j;fr.readAsDataURL(files[i])});const im=new Image();await new Promise((r,j)=>{im.onload=r;im.onerror=j;im.src=data});if(i)pdf.addPage();const pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight(),s=Math.min(pw/im.width,ph/im.height),w=im.width*s,h=im.height*s;pdf.addImage(data,files[i].type.includes('png')?'PNG':'JPEG',(pw-w)/2,(ph-h)/2,w,h);}pdf.save('images.pdf');st.textContent='Your PDF download should begin.';}
+if(current==='merge'){if(files.length<2)throw Error('Choose at least two PDF files.');const {PDFDocument}=PDFLib,m=await PDFDocument.create();for(const f of files){const src=await PDFDocument.load(await f.arrayBuffer());(await m.copyPages(src,src.getPageIndices())).forEach(p=>m.addPage(p));}download(new Blob([await m.save()],{type:'application/pdf'}),'merged.pdf');st.textContent='Merged PDF download should begin.';}
+if(current==='wordpdf'){if(!files[0].name.toLowerCase().endsWith('.docx'))throw Error('Please select a .docx Word file.');if(!window.mammoth)throw Error('Word conversion library did not load. Check your internet connection.');const result=await mammoth.convertToHtml({arrayBuffer:await files[0].arrayBuffer()});const w=window.open('','_blank');if(!w)throw Error('Allow pop-ups for this page, then try again.');w.document.write(`<!doctype html><html><head><title>Save as PDF</title><style>body{font:12pt Arial;max-width:800px;margin:40px auto;line-height:1.5}img{max-width:100%}@media print{body{margin:18mm}}</style></head><body>${result.value}<script>window.onload=()=>setTimeout(()=>window.print(),500)<\/script></body></html>`);w.document.close();st.textContent='A print window opened. In Destination, choose “Save as PDF”, then click Save.';}
+if(current==='pdfword'){if(files.length!==1)throw Error('Select one PDF file.');const pdfjs=await import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs';const docx=await import('https://esm.sh/docx@8.5.0');const data=new Uint8Array(await files[0].arrayBuffer()),pdf=await pdfjs.getDocument({data}).promise,children=[];for(let n=1;n<=pdf.numPages;n++){const page=await pdf.getPage(n),content=await page.getTextContent(),line=content.items.map(x=>x.str).join(' ').trim();children.push(new docx.Paragraph({children:[new docx.TextRun(line||' ')]}));if(n<pdf.numPages)children.push(new docx.Paragraph({children:[new docx.TextRun({text:'',break:1})]}));}const d=new docx.Document({sections:[{children}]});const blob=await docx.Packer.toBlob(d);download(blob,'converted-document.docx');st.textContent='DOCX created. This conversion extracts text; it does not preserve the original PDF layout or images.';}
+if(current==='bg'){
+ const f=files[0];
+ if(!f.type.startsWith('image/'))throw Error('Please choose a valid image file (JPG, PNG or WebP).');
+ if(f.size>40*1024*1024)throw Error('This file is over 40 MB. Please use a smaller copy of the photo (up to 40 MB).');
+ st.textContent='Preparing your photo…';
+ // Resize very large photos before AI processing to avoid browser memory crashes.
+ const maxEdge=2048;
+ let bitmap;
+ try{bitmap=await createImageBitmap(f);}catch(_){throw Error('The image could not be opened. Try saving it as JPG or PNG.');}
+ const originalW=bitmap.width,originalH=bitmap.height;
+ const scale=Math.min(1,maxEdge/Math.max(originalW,originalH));
+ const workW=Math.max(1,Math.round(originalW*scale)),workH=Math.max(1,Math.round(originalH*scale));
+ const canvas=document.createElement('canvas');canvas.width=workW;canvas.height=workH;
+ const ctx=canvas.getContext('2d',{alpha:true});
+ if(!ctx)throw Error('Your browser could not create an image canvas.');
+ ctx.drawImage(bitmap,0,0,workW,workH);bitmap.close();
+ const inputBlob=await new Promise((resolve,reject)=>canvas.toBlob(x=>x?resolve(x):reject(Error('Could not prepare the image.')),'image/png'));
+ st.textContent=`Photo ready (${originalW} × ${originalH}). Loading the background-removal AI… First use downloads the AI model (about 40 MB).`;
+ let mod;
+ try{mod=await import('https://esm.sh/@imgly/background-removal@1.5.5');}
+ catch(firstError){
+   try{mod=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm');}
+   catch(secondError){throw Error('Could not download the background-removal library. Check internet, disable data saver/ad blocker for this page, and open the site using HTTPS or localhost.');}
+ }
+ const removeFn=mod.default||mod.removeBackground;
+ if(typeof removeFn!=='function')throw Error('Background-removal library loaded incorrectly. Refresh the page and try again.');
+ const result=await removeFn(inputBlob,{
+   model:'isnet_quint8',
+   device:'cpu',
+   progress:(key,loaded,total)=>{
+     if(total>0)st.textContent=`Downloading AI files: ${Math.round(loaded/total*100)}% — keep this tab open…`;
+   }
+ });
+ if(!result||!result.size)throw Error('The AI did not return an image. Please try another photo.');
+ download(result,'background-removed.png');
+ st.textContent=`Done! Transparent PNG download started. Processed size: ${workW} × ${workH}${scale<1?' (resized from '+originalW+' × '+originalH+' to protect browser memory)':''}.`;
+}
+ }catch(e){
+ const msg=e&&e.message?e.message:String(e);
+ st.textContent='Could not finish: '+msg+(msg.toLowerCase().includes('fetch')?'\nThis usually means the AI model/CDN could not be reached. Check internet, try again in Chrome, and use HTTPS or localhost (not file://).':'');
+ }
+finally{b.disabled=false;}
+}
+</script>
+</body></html>
